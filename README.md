@@ -1,6 +1,6 @@
 # RBC-Macro Releases
 
-Releases for RBC-Macro.\n
+Releases for RBC-Macro.
 
 # Requirements
 - Windows 10/11
