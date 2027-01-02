@@ -1,0 +1,46 @@
+[package]
+name = "rbc-macro"
+version = "0.28.0"
+edition = "2021"
+description = "RBC Macro desktop host (WebView2 window for the React UI)"
+
+autobins = false
+
+[[bin]]
+name = "rbc-macro"
+path = "src/main.rs"
+
+[dependencies]
+flate2 = "1"
+ureq = { version = "3.6", default-features = false, features = ["native-tls-no-default"] }
+getrandom = "0.4"
+hmac-sha256 = "1"
+windows-sys = { version = "0.61", features = ["Win32_Security_Authorization","Win32_Security_Cryptography","Win32_System_SystemInformation","Win32_System_Threading","Win32_System_Pipes","Win32_System_IO","Win32_Storage_FileSystem","Win32_System_RemoteDesktop","Win32_System_LibraryLoader","Win32_UI_Shell","Win32_UI_WindowsAndMessaging"] }
+tao = "0.38"
+wry = "0.58"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ort = "2.0.0-rc.10"
+
+[dependencies.windows]
+version = "0.58"
+features = [
+  "Foundation",
+  "Foundation_Collections",
+  "Globalization",
+  "Graphics_Imaging",
+  "Media_Ocr",
+  "Storage_Streams",
+  "Win32_Foundation",
+  "Win32_Graphics_Gdi",
+  "Win32_Storage_Xps",
+  "Win32_System_Com",
+  "Win32_System_Threading",
+  "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_UI_WindowsAndMessaging",
+]
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true
