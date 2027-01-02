@@ -295,7 +295,7 @@ export function SettingsTab({
             <p className="panel-sub">
               {ground ? 'Cogmower detection and round 10 are available.' : 'Cogmower detection and round 10 require a compatible model/best.onnx. Restart after adding it.'}
             </p>
-            {ground && !aerial && <p className="panel-sub">Aerial scans are off. Round 10 uses the walking route.</p>}
+            {ground && !aerial && <p className="panel-sub">Round 10 detection is off. The macro checks fields on foot.</p>}
           </section>
 
           <section className="panel" aria-label="OCR diagnostics">
@@ -347,7 +347,7 @@ export function SettingsTab({
                 disabled={!aerial}
                 onClick={() => onTestOcr('aerial_model')}
               >
-                Aerial Model
+                Round 10 detection
               </button>
               <button
                 type="button"

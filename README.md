@@ -42,13 +42,13 @@ Some ignored tests require local reference captures, installed components, an op
 | Sprinkler alignment | Cyan pixel detection | Same built-in detector |
 | Cogmower avoidance and Smiley | Unavailable | Ground model |
 | Round 10 combat | Disabled | Ground model |
-| Aerial scouting | Unavailable | Ground and aerial models |
+| Round 10 detection | Unavailable | Ground model and `model/aerial.onnx` |
 
-To enable optional detection, put a trusted ground model in `model/best.onnx` next to the executable and restart the app. You may also add `model/aerial.onnx`. Settings shows which detectors loaded. The two JSON files in model contain field boundaries.
+To enable optional detection, put a trusted ground model in `model/best.onnx` next to the executable and restart the app. For Round 10 detection, also add `model/aerial.onnx` and restart. Settings shows which detectors loaded. The two JSON files in model contain field boundaries.
 
-At startup the app checks the model interface and runs a sample inference. Missing, unreadable or incompatible ground models limit the round aim to 9 and clear manual starts at round 10 or above, including saved overrides. After round 9 the macro may enter the next selection screen to spend remaining cogs and quit. It does not start round 10 combat. A compatible ground model restores the standard preset limits (Red up to 14, Blue and White up to 9) and manual round selection. Without the aerial model, scouting falls back to walking.
+At startup the app checks the model interface and runs a sample inference. Missing, unreadable or incompatible ground models limit the round aim to 9 and clear manual starts at round 10 or above, including saved overrides. After round 9 the macro may enter the next selection screen to spend remaining cogs and quit. It does not start round 10 combat. A compatible ground model restores the standard preset limits (Red up to 14, Blue and White up to 9) and manual round selection. Without Round 10 detection, the macro checks fields on foot.
 
-The expected input is a single float32 tensor named `images` with shape `[1, 3, S, S]` and RGB values scaled to 0–1. Use a static square size. The reference ground format is `[1, N, 6]` with pixel corners, score and class ID (0 Cogmower, 1 Smiley, 2 Mechsquito). The reference aerial format is `[1, 5, N]` with center, size and Cogmower score. Passing validation cannot guarantee correct class labels or accuracy.
+The expected input is a single float32 tensor named `images` with shape `[1, 3, S, S]` and RGB values scaled to 0–1. Use a static square size. The reference ground format is `[1, N, 6]` with pixel corners, score and class ID (0 Cogmower, 1 Smiley, 2 Mechsquito). The reference output format for Round 10 detection is `[1, 5, N]` with center, size and Cogmower score. Passing validation cannot guarantee correct class labels or accuracy.
 
 ## Operation and privacy
 

@@ -140,7 +140,7 @@ impl OcrTestTarget {
             Self::Bees => "Bee Picker (650, 320, 620, 420)",
             Self::QuestComplete => "Quest Tracker (1550, 380, 365, 260 + checks)",
             Self::AiModel => "AI Model (model/best.onnx)",
-            Self::AerialModel => "Aerial AI Model (model/aerial.onnx)",
+            Self::AerialModel => "Round 10 detection (model/aerial.onnx)",
             Self::TargetChase => "Target Chase Test (2 Orange → Neon)",
             Self::TargetOverlay => "Target Template Overlay",
             Self::SmileyStand => "Smiley Test (Stand 2.15s → Next)",
@@ -1599,7 +1599,7 @@ fn engine_loop(
                             &proxy,
                             target,
                             true,
-                            "Live aerial AI overlay stopped.".into(),
+                            "Round 10 detection overlay stopped.".into(),
                             String::new(),
                         );
                         continue;
@@ -1609,7 +1609,7 @@ fn engine_loop(
                             &proxy,
                             target,
                             false,
-                            "Stop the current run before testing the aerial model.".into(),
+                            "Stop the current run before testing Round 10 detection.".into(),
                             String::new(),
                         );
                         continue;
@@ -1619,7 +1619,7 @@ fn engine_loop(
                             &proxy,
                             target,
                             false,
-                            "Aerial AI detector unavailable.".into(),
+                            "Round 10 detection unavailable.".into(),
                             String::new(),
                         );
                         continue;
@@ -1632,7 +1632,7 @@ fn engine_loop(
                         &proxy,
                         target,
                         true,
-                        "Live aerial AI overlay started. Click Test Aerial Model again to close it.".into(),
+                        "Round 10 detection overlay started. Click again to close it.".into(),
                         String::new(),
                     );
                     continue;
